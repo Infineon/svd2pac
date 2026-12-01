@@ -210,7 +210,8 @@ pub fn generate_rust_workspace(
         Some(package_name) => package_name.clone(),
     };
 
-    let now = chrono::Utc::now().to_rfc2822();
+    let now =
+        jiff::fmt::rfc2822::DateTimePrinter::new().timestamp_to_string(&jiff::Timestamp::now())?;
 
     // Base context shared by all workspace templates.
     let mut context = tera::Context::new();
