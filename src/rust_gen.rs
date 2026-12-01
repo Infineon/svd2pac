@@ -650,7 +650,8 @@ pub fn generate_rust_package(
         Some(package_name) => package_name.clone(),
     };
 
-    let now = chrono::Utc::now().to_rfc2822();
+    let now =
+        jiff::fmt::rfc2822::DateTimePrinter::new().timestamp_to_string(&jiff::Timestamp::now())?;
 
     let mut context = tera::Context::new();
     context.insert("ir", &ir);

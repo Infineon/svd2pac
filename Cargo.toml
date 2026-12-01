@@ -23,7 +23,7 @@ convert_case = "0.6"
 serde = { version = "1.0.160", features = ["derive", "rc"] }
 syn = "2.0.33"
 indexmap = { version = "2", features = ["serde"] }
-chrono = "0.4"
+jiff = "1.0.3"
 
 [dev-dependencies]
 similar = "2.2"
