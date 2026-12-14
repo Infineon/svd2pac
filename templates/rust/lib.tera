@@ -46,18 +46,19 @@ pub mod {{module_name}};
 {%- set feature_name = p.name | lower -%}
 {%- if not (p.derived_from is string) -%}
 {# Peripheral definition #}
-#[cfg(feature = "{{feature_name}}")] 
-#[derive(Copy, Clone, Eq, PartialEq)] 
-pub struct {{ peri_struct }}{ptr:*mut u8}
+#[cfg(feature = "{{feature_name}}")]
+#[doc = "{{p.description | svd_description_to_doc}}"]
+#[non_exhaustive]
+pub struct {{ peri_struct }} {}
 {%- endif -%}
 {# Peripheral instances #}
 {%- set module_struct = p.struct_id -%}
 {%- set full_path_struct = "self::" ~ module_struct %}
 #[cfg(feature = "{{feature_name}}")]
 {%- if p.base_addr | length == 1 %}
-pub const {{name | upper}}: {{full_path_struct}} = {{full_path_struct}}{ptr:{{p.base_addr[0] | to_hex }}u32 as _};
+pub const {{name | upper}}: &{{full_path_struct}} = unsafe { {{full_path_struct}}::_svd2pac_from_ptr({{p.base_addr[0] | to_hex }}u32 as _) };
 {% else %}
-pub const {{name | upper}}:[{{full_path_struct}};{{ p.base_addr | length }}] = [{%- for addr in p.base_addr %}  {{full_path_struct}}{ptr:{{addr | to_hex }}u32 as _}, {% endfor -%}];
+pub const {{name | upper}}:[&{{full_path_struct}};{{ p.base_addr | length }}] = [{%- for addr in p.base_addr %}  unsafe { {{full_path_struct}}::_svd2pac_from_ptr({{addr | to_hex }}u32 as _) }, {% endfor -%}];
 {%- endif -%}
 {%- endfor -%} {# for name,p in ir.device.peripheral_mod #}
 {% if ir_csfr %}

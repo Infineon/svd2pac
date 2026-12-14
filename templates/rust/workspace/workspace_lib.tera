@@ -37,9 +37,9 @@ pub use {{package_name}}_{{peri.module_id}}::{ {{peri.module_id}}, {{peri.struct
 {%- set crate_struct = package_name ~ "_" ~ peri.module_id ~ "::" ~ peri.struct_id -%}
 #[cfg(feature = "{{feature_name}}")]
 {%- if peri.base_addr | length == 1 %}
-pub const {{ peri.name | upper }}: {{crate_struct}} = {{crate_struct}}::_new({{ peri.base_addr[0] | to_hex }}u32 as _);
+pub const {{ peri.name | upper }}: &{{crate_struct}} = unsafe { {{crate_struct}}::_svd2pac_from_ptr({{ peri.base_addr[0] | to_hex }}u32 as _) };
 {% else %}
-pub const {{ peri.name | upper }}:[{{crate_struct}};{{ peri.base_addr | length }}] = [{%- for addr in peri.base_addr %}  {{crate_struct}}::_new({{ addr | to_hex }}u32 as _), {% endfor -%}];
+pub const {{ peri.name | upper }}:[&{{crate_struct}};{{ peri.base_addr | length }}] = [{%- for addr in peri.base_addr %}  unsafe { {{crate_struct}}::_svd2pac_from_ptr({{ addr | to_hex }}u32 as _) }, {% endfor -%}];
 {% endif -%}
 {% endif -%}
 {%- endfor %}

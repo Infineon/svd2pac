@@ -48,6 +48,7 @@ impl<Q: common::RegNumberT, T> From<Q> for EnumBitfieldStruct<Q, T> {
 }
 
 {% set peri_struct = peri.struct_id -%}
+{%- if csfr_peripheral | default(value=false) %}
 #[derive(Copy, Clone, Eq, PartialEq)]
 pub struct {{ peri_struct }} {
     pub(crate) ptr: *mut u8,
@@ -63,6 +64,11 @@ impl {{ peri_struct }} {
         Self { ptr }
     }
 }
+{%- else %}
+#[doc = "{{peri.description | svd_description_to_doc}}"]
+#[non_exhaustive]
+pub struct {{ peri_struct }} {}
+{%- endif %}
 
 pub mod {{ peri.module_id }};
 

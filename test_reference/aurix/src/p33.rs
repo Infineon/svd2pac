@@ -14,13 +14,16 @@ use crate::common::{
     ResetValue as _, Write as _,
 };
 #[doc = r"Port naming peripheral struct and peripheral const are the same"]
-unsafe impl ::core::marker::Send for super::P33 {}
-unsafe impl ::core::marker::Sync for super::P33 {}
 impl super::P33 {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
 #[doc = "Cluster that defines the base type"]
 #[inline(always)]
@@ -28,6 +31,18 @@ pub const fn i2c2(&self) -> crate::p33::I2C2{
     unsafe {   crate::p33::_I2C2::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0usize)) }
 }
 
+}
+
+unsafe impl crate::common::AsPtr for super::P33 {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
+    }
 }
 
 #[doc(hidden)]

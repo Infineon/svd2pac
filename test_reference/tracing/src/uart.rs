@@ -14,13 +14,16 @@ use crate::common::{
     Write as _,
 };
 #[doc = r"Test cluster"]
-unsafe impl ::core::marker::Send for super::Uart {}
-unsafe impl ::core::marker::Sync for super::Uart {}
 impl super::Uart {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
 
     #[doc = "read-write reg"]
@@ -71,6 +74,18 @@ impl super::Uart {
     #[inline(always)]
     pub const fn uart(&self) -> crate::uart::Uart {
         unsafe { crate::uart::_Uart::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(4096usize)) }
+    }
+}
+
+unsafe impl crate::common::AsPtr for super::Uart {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
     }
 }
 

@@ -10,6 +10,7 @@
 
 ### Changed
 
+- Peripherals are now represented like clusters: the peripheral type (e.g. `Timer`) is a zero-sized type that implements `AsPtr`, and peripheral instances (e.g. `TIMER`, `UART[1]`) are `&'static Timer` references. Instances can be converted to/from raw pointers with `as_ptr()`/`Timer::from_ptr(ptr)`. Aurix CSFR peripherals are unchanged.
 - Cluster accessor methods now take `&self` instead of consuming `self`, allowing chaining without moving the peripheral instance (e.g. `TIMER.cluster1().hssl().ch()[0].reg().read()`).
 - Updated generated PAC register abstractions and type paths.
 - Refactored register abstractions from phantom-type structs to trait-based APIs (`Reg`, `DataTypeT`) and added `ReadCore`/`WriteCore` support for Aurix CSFR access.
@@ -24,6 +25,7 @@
 
 - Register initialization: `SomeReg::default()` no longer works; use `peripheral.register().reset_value()` instead.
 - Register value type paths changed: code importing value types from `common` must be updated to the corresponding peripheral module paths.
+- Peripheral instances are now `&'static` references to zero-sized peripheral types: `PartialEq`/`Eq` comparison between peripherals is no longer available, and peripheral struct literals (and `_new` in workspace mode) no longer exist.
 
 ## [0.7.0]
 

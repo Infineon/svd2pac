@@ -14,18 +14,33 @@ use crate::common::{
     Write as _,
 };
 #[doc = r"Peripheral with a headerStructName"]
-unsafe impl ::core::marker::Send for super::HeaderStruct {}
-unsafe impl ::core::marker::Sync for super::HeaderStruct {}
 impl super::HeaderStruct {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
     #[doc = "Cluster that defines the base type"]
     #[inline(always)]
     pub const fn i2c2(&self) -> crate::headerstruct::I2C2 {
         unsafe { crate::headerstruct::_I2C2::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    }
+}
+
+unsafe impl crate::common::AsPtr for super::HeaderStruct {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
     }
 }
 

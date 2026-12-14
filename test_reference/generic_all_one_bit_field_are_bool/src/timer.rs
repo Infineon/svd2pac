@@ -14,13 +14,16 @@ use crate::common::{
     Write as _,
 };
 #[doc = r"Description of peripheral"]
-unsafe impl ::core::marker::Send for super::Timer {}
-unsafe impl ::core::marker::Sync for super::Timer {}
 impl super::Timer {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
 
     #[doc = "Register to test basic bitfield features"]
@@ -115,6 +118,18 @@ impl super::Timer {
         unsafe {
             crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x1000usize))
         }
+    }
+}
+
+unsafe impl crate::common::AsPtr for super::Timer {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
     }
 }
 

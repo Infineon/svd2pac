@@ -441,9 +441,9 @@ pub struct Peripherals {
     {%- set full_path_struct = "self::" ~ module_struct -%}
     #[cfg(feature = "{{feature_name}}")]
     {%- if p.base_addr | length == 1 %}
-    pub {{name | upper}}: {{full_path_struct}},
+    pub {{name | upper}}: &'static {{full_path_struct}},
     {% else %}
-    pub {{name | upper}}:[{{full_path_struct}};{{ p.base_addr | length }}],
+    pub {{name | upper}}:[&'static {{full_path_struct}};{{ p.base_addr | length }}],
     {%- endif -%}
     {%- endfor -%}
 }
