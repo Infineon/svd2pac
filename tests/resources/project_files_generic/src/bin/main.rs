@@ -129,6 +129,13 @@ fn main() -> ! {
             .clu3st()
             .aregd()
             .modify(|f| f.arraybitfield_c().set(0x2));
+
+        // Peripherals implement AsPtr: convert to a pointer and back
+        let timer_ptr = TIMER.as_ptr();
+        let timer_again = Timer::from_ptr(timer_ptr);
+        timer_again.bitfield_reg().modify(|f| f.set_raw(1));
+        let uart_ptr = UART[1].as_ptr();
+        assert_eq!(uart_ptr, Uart::from_ptr(uart_ptr).as_ptr());
     }
     #[allow(clippy::empty_loop)]
     loop {}

@@ -143,6 +143,8 @@ fn generate_workspace_csfr_crates(
         let mut peri_context = context.clone();
         peri_context.insert("peri", peri);
         peri_context.insert("referenced_crates", &referenced_crates);
+        // Keeps the pointer-based peripheral struct expected by the CSFR templates.
+        peri_context.insert("csfr_peripheral", &true);
 
         // CSFR register module.
         let peri_mod_path = peri_dir.join(format!("src/{module_id}.rs"));

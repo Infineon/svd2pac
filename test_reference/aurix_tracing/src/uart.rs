@@ -14,69 +14,84 @@ use crate::common::{
     ResetValue as _, Write as _,
 };
 #[doc = r"Test cluster"]
-unsafe impl ::core::marker::Send for super::Uart {}
-unsafe impl ::core::marker::Sync for super::Uart {}
 impl super::Uart {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
 
 #[doc = "read-write reg"]
 #[inline(always)]
 pub const fn reg1_(&self) -> &'static crate::common::ClusterRegisterArray<self::Reg1T, 2, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 
 
 #[doc = "Register with bitfields without enumeration"]
 #[inline(always)]
 pub fn regbitfieldraw(&self) -> &'static self::RegBitfieldRawT {
-    unsafe {   self::RegBitfieldRawT::from_ptr(self._svd2pac_as_ptr().add(256usize)) }
+    unsafe {   self::RegBitfieldRawT::from_ptr(self._svd2pac_as_ptr().wrapping_add(256usize)) }
 }
 
 
 #[doc = "read write reg enum"]
 #[inline(always)]
 pub fn reg16bitenum(&self) -> &'static self::Reg16BitEnumT {
-    unsafe {   self::Reg16BitEnumT::from_ptr(self._svd2pac_as_ptr().add(260usize)) }
+    unsafe {   self::Reg16BitEnumT::from_ptr(self._svd2pac_as_ptr().wrapping_add(260usize)) }
 }
 
 
 #[doc = "Read write whithout enum"]
 #[inline(always)]
 pub fn reg8bitraw(&self) -> &'static self::Reg8BitRawT {
-    unsafe {   self::Reg8BitRawT::from_ptr(self._svd2pac_as_ptr().add(262usize)) }
+    unsafe {   self::Reg8BitRawT::from_ptr(self._svd2pac_as_ptr().wrapping_add(262usize)) }
 }
 
 
 #[doc = "Read write without enum"]
 #[inline(always)]
 pub fn reg16bitraw(&self) -> &'static self::Reg16BitRawT {
-    unsafe {   self::Reg16BitRawT::from_ptr(self._svd2pac_as_ptr().add(264usize)) }
+    unsafe {   self::Reg16BitRawT::from_ptr(self._svd2pac_as_ptr().wrapping_add(264usize)) }
 }
 
 
 #[doc = "Read write without enum"]
 #[inline(always)]
 pub fn reg32bitraw(&self) -> &'static self::Reg32BitRawT {
-    unsafe {   self::Reg32BitRawT::from_ptr(self._svd2pac_as_ptr().add(272usize)) }
+    unsafe {   self::Reg32BitRawT::from_ptr(self._svd2pac_as_ptr().wrapping_add(272usize)) }
 }
 
 
 #[doc = "Enumvalues with different usage value"]
 #[inline(always)]
 pub fn regenumvalue(&self) -> &'static self::RegEnumValueT {
-    unsafe {   self::RegEnumValueT::from_ptr(self._svd2pac_as_ptr().add(512usize)) }
+    unsafe {   self::RegEnumValueT::from_ptr(self._svd2pac_as_ptr().wrapping_add(512usize)) }
 }
 
 #[doc = "Cluster to test when peripheral has same name as register"]
 #[inline(always)]
 pub const fn uart(&self) -> crate::uart::Uart{
-    unsafe {   crate::uart::_Uart::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(4096usize)) }
+    unsafe {   crate::uart::_Uart::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(4096usize)) }
 }
 
+}
+
+unsafe impl crate::common::AsPtr for super::Uart {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
+    }
 }
 
 #[doc = "read-write reg"]
@@ -107,7 +122,10 @@ impl crate::common::RegisterValue for Reg1 {
 
 
 #[doc(hidden)]
-pub struct Reg1T;
+pub struct Reg1T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg1T {}
 unsafe impl crate::common::AsPtr for Reg1T {}
 impl crate::common::Reg<Reg1> for Reg1T {}
 
@@ -152,7 +170,10 @@ impl crate::common::RegisterValue for RegBitfieldRaw {
 
 
 #[doc(hidden)]
-pub struct RegBitfieldRawT;
+pub struct RegBitfieldRawT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for RegBitfieldRawT {}
 unsafe impl crate::common::AsPtr for RegBitfieldRawT {}
 impl crate::common::Reg<RegBitfieldRaw> for RegBitfieldRawT {}
 
@@ -209,7 +230,10 @@ impl crate::common::RegisterValue for Reg16BitEnum {
 
 
 #[doc(hidden)]
-pub struct Reg16BitEnumT;
+pub struct Reg16BitEnumT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg16BitEnumT {}
 unsafe impl crate::common::AsPtr for Reg16BitEnumT {}
 impl crate::common::Reg<Reg16BitEnum> for Reg16BitEnumT {}
 
@@ -359,7 +383,10 @@ impl crate::common::RegisterValue for Reg8BitRaw {
 
 
 #[doc(hidden)]
-pub struct Reg8BitRawT;
+pub struct Reg8BitRawT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg8BitRawT {}
 unsafe impl crate::common::AsPtr for Reg8BitRawT {}
 impl crate::common::Reg<Reg8BitRaw> for Reg8BitRawT {}
 
@@ -404,7 +431,10 @@ impl crate::common::RegisterValue for Reg16BitRaw {
 
 
 #[doc(hidden)]
-pub struct Reg16BitRawT;
+pub struct Reg16BitRawT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg16BitRawT {}
 unsafe impl crate::common::AsPtr for Reg16BitRawT {}
 impl crate::common::Reg<Reg16BitRaw> for Reg16BitRawT {}
 
@@ -449,7 +479,10 @@ impl crate::common::RegisterValue for Reg32BitRaw {
 
 
 #[doc(hidden)]
-pub struct Reg32BitRawT;
+pub struct Reg32BitRawT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg32BitRawT {}
 unsafe impl crate::common::AsPtr for Reg32BitRawT {}
 impl crate::common::Reg<Reg32BitRaw> for Reg32BitRawT {}
 
@@ -494,7 +527,10 @@ impl crate::common::RegisterValue for RegEnumValue {
 
 
 #[doc(hidden)]
-pub struct RegEnumValueT;
+pub struct RegEnumValueT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for RegEnumValueT {}
 unsafe impl crate::common::AsPtr for RegEnumValueT {}
 impl crate::common::Reg<RegEnumValue> for RegEnumValueT {}
 
@@ -938,7 +974,9 @@ pub mod regenumvalue {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _Uart;
+pub struct _Uart {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Cluster to test when peripheral has same name as register"]
 pub type Uart = &'static _Uart;
@@ -958,7 +996,7 @@ impl _Uart {
     
 #[inline(always)]
 pub fn uart(&self) -> &'static uart::UartT {
-    unsafe {   uart::UartT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   uart::UartT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
     }
 
@@ -1010,7 +1048,10 @@ impl crate::common::RegisterValue for Uart {
 
 
 #[doc(hidden)]
-pub struct UartT;
+pub struct UartT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for UartT {}
 unsafe impl crate::common::AsPtr for UartT {}
 impl crate::common::Reg<Uart> for UartT {}
 

@@ -28,16 +28,16 @@ Unsupported register size
 #[inline(always)]
 {% if reg.dim == 1 -%}
 pub fn {{reg.name | to_func_id }}(&self) -> &'static {{reg_struct_name}}T {
-    unsafe {   {{reg_struct_name}}T::from_ptr(self._svd2pac_as_ptr().add({{reg.offset}}usize)) }
+    unsafe {   {{reg_struct_name}}T::from_ptr(self._svd2pac_as_ptr().wrapping_add({{reg.offset}}usize)) }
 }
 {%- else -%}
 pub const fn {{reg.name | to_func_id }}(&self) -> &'static crate::common::ClusterRegisterArray<{{reg_struct_name}}T, {{reg.dim}}, {{reg.dim_increment | to_hex}}> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add({{reg.offset | to_hex}}usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add({{reg.offset | to_hex}}usize)) }
 }
 {%- for func_name in reg.dim_index %}
 #[inline(always)]
 pub fn {{func_name | to_func_id }}(&self) -> &'static {{reg_struct_name}}T {
-    unsafe { {{reg_struct_name}}T::from_ptr(self._svd2pac_as_ptr().add({{(reg.offset + reg.dim_increment * loop.index0) | to_hex}}usize)) }
+    unsafe { {{reg_struct_name}}T::from_ptr(self._svd2pac_as_ptr().wrapping_add({{(reg.offset + reg.dim_increment * loop.index0) | to_hex}}usize)) }
 }
 {%- endfor -%}
 {%- endif -%}
@@ -103,7 +103,10 @@ impl crate::common::RegisterValue for {{reg_struct_name}} {
 
 
 #[doc(hidden)]
-pub struct {{reg_struct_name}}T;
+pub struct {{reg_struct_name}}T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for {{reg_struct_name}}T {}
 unsafe impl crate::common::AsPtr for {{reg_struct_name}}T {}
 impl crate::common::Reg<{{reg_struct_name}}> for {{reg_struct_name}}T {}
 
@@ -230,16 +233,16 @@ pub mod {{reg_mod_name}} {
 #[inline(always)]
 {%- if cluster.dim == 1 %}
 pub const fn {{cluster_func}}(&self) -> {{cluster_struct_path}}{
-    unsafe {   {{underscored_cluster_struct_path}}::_svd2pac_from_ptr(self._svd2pac_as_ptr().add({{cluster.offset}}usize)) }
+    unsafe {   {{underscored_cluster_struct_path}}::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add({{cluster.offset}}usize)) }
 }
 {%- else %}
 pub fn {{cluster_func}}(&self) -> &'static crate::common::ClusterRegisterArray<{{underscored_cluster_struct_path}}, {{cluster.dim}}, {{cluster.dim_increment | to_hex}}> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add({{cluster.offset | to_hex}}usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add({{cluster.offset | to_hex}}usize)) }
 }
 {%- for func_name in cluster.dim_index %}
 #[inline(always)]
 pub fn {{func_name | to_func_id}}(&self) -> {{cluster_struct_path}} {
-    unsafe {   {{underscored_cluster_struct_path}}::_svd2pac_from_ptr(self._svd2pac_as_ptr().add({{(cluster.offset + cluster.dim_increment * loop.index0) | to_hex}}usize)) }
+    unsafe {   {{underscored_cluster_struct_path}}::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add({{(cluster.offset + cluster.dim_increment * loop.index0) | to_hex}}usize)) }
 }
 {%- endfor %}
 {%- endif -%}
@@ -254,7 +257,9 @@ pub fn {{func_name | to_func_id}}(&self) -> {{cluster_struct_path}} {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _{{ cluster_struct }};
+pub struct _{{ cluster_struct }} {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 {{<doc_attribute documentation={cluster.description} />}}
 pub type {{ cluster_struct }} = &'static _{{ cluster_struct }};
 
@@ -441,9 +446,9 @@ pub struct Peripherals {
     {%- set full_path_struct = "self::" ~ module_struct -%}
     #[cfg(feature = "{{feature_name}}")]
     {%- if p.base_addr | length == 1 %}
-    pub {{name | upper}}: {{full_path_struct}},
+    pub {{name | upper}}: &'static {{full_path_struct}},
     {% else %}
-    pub {{name | upper}}:[{{full_path_struct}};{{ p.base_addr | length }}],
+    pub {{name | upper}}:[&'static {{full_path_struct}};{{ p.base_addr | length }}],
     {%- endif -%}
     {%- endfor -%}
 }

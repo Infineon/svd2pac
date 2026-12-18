@@ -1,5 +1,21 @@
 # Changelog
 
+## [Unreleased]
+
+### Changed
+
+- Peripherals are now represented like clusters: the peripheral type (e.g. `Timer`) is a zero-sized type that implements `AsPtr`, and peripheral instances (e.g. `TIMER`, `UART[1]`) are `&'static Timer` references. Instances can be converted to/from raw pointers with `as_ptr()`/`Timer::from_ptr(ptr)`. Aurix CSFR peripherals are unchanged.
+
+### Fixed
+
+- Generated register and cluster accessors now use `wrapping_add` instead of `add` for MMIO address arithmetic. `add` requires the pointer to be within an allocation, which is not the case for MMIO addresses (undefined behavior, and rejected by const evaluation, e.g. `const C: Cluster1 = TIMER.cluster1();`).
+
+- Zero-sized peripheral, cluster, register and `ClusterRegisterArray` types now contain an `UnsafeCell<()>` marker (and implement `Sync`). This explicitly allows their contents to be mutated through shared references, as with Rust's interior mutability rules, without adding any size and while preserving alignment 1.
+
+### Breaking
+
+- Peripheral instances are now `&'static` references to zero-sized peripheral types: `PartialEq`/`Eq` comparison between peripherals is no longer available, and peripheral struct literals (and `_new` in workspace mode) no longer exist.
+
 ## [0.8.0]
 
 ### Added

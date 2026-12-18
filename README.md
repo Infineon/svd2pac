@@ -149,7 +149,7 @@ This is speed-up the compilation process. The `features=["all"]` enable the comp
 Some examples showing naming/case, given the timer module in `test_svd/simple.xml`:
 
 - `TIMER` instance of a module struct for a peripheral called "timer"
-- `timer::Timer` type of the module instance above
+- `timer::Timer` type of the module instance above (a zero-sized type; `TIMER` is a `&'static Timer` and, like registers and clusters, peripherals implement `AsPtr`)
 - `TIMER::bitfield_reg()` access function for a register
 - `timer::bitfield_reg` module containing bitfield structs for the `BITFIELD_REG` register
 - `timer::bitfield_reg::Run` module containing enumeration values for the "RUN" bitfield

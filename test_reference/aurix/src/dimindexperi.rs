@@ -14,37 +14,54 @@ use crate::common::{
     ResetValue as _, Write as _,
 };
 #[doc = r"Test Dim Index"]
-unsafe impl ::core::marker::Send for super::DimIndexPeri {}
-unsafe impl ::core::marker::Sync for super::DimIndexPeri {}
 impl super::DimIndexPeri {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
 #[doc = "Array cluster index"]
 #[inline(always)]
 pub fn clust(&self) -> &'static crate::common::ClusterRegisterArray<crate::dimindexperi::_Clust, 3, 0x30> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 #[inline(always)]
 pub fn clu3st(&self) -> crate::dimindexperi::Clust {
-    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 #[inline(always)]
 pub fn clu4st(&self) -> crate::dimindexperi::Clust {
-    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0x30usize)) }
+    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(0x30usize)) }
 }
 #[inline(always)]
 pub fn clu5st(&self) -> crate::dimindexperi::Clust {
-    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0x60usize)) }
+    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(0x60usize)) }
 }
 
+}
+
+unsafe impl crate::common::AsPtr for super::DimIndexPeri {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
+    }
 }
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _Clust;
+pub struct _Clust {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Array cluster index"]
 pub type Clust = &'static _Clust;
@@ -64,53 +81,53 @@ impl _Clust {
     
 #[inline(always)]
 pub const fn areg(&self) -> &'static crate::common::ClusterRegisterArray<clust::ARegT, 3, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 #[inline(always)]
 pub fn aregd(&self) -> &'static clust::ARegT {
-    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 #[inline(always)]
 pub fn aregf(&self) -> &'static clust::ARegT {
-    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().add(0x4usize)) }
+    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x4usize)) }
 }
 #[inline(always)]
 pub fn aregg(&self) -> &'static clust::ARegT {
-    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().add(0x8usize)) }
+    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x8usize)) }
 }
     
 #[inline(always)]
 pub const fn breg(&self) -> &'static crate::common::ClusterRegisterArray<clust::BRegT, 3, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0xcusize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0xcusize)) }
 }
 #[inline(always)]
 pub fn breg2(&self) -> &'static clust::BRegT {
-    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().add(0xcusize)) }
+    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0xcusize)) }
 }
 #[inline(always)]
 pub fn breg3(&self) -> &'static clust::BRegT {
-    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().add(0x10usize)) }
+    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x10usize)) }
 }
 #[inline(always)]
 pub fn breg4(&self) -> &'static clust::BRegT {
-    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().add(0x14usize)) }
+    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x14usize)) }
 }
     
 #[inline(always)]
 pub const fn creg(&self) -> &'static crate::common::ClusterRegisterArray<clust::CRegT, 3, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x18usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x18usize)) }
 }
 #[inline(always)]
 pub fn cregc(&self) -> &'static clust::CRegT {
-    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().add(0x18usize)) }
+    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x18usize)) }
 }
 #[inline(always)]
 pub fn cregd(&self) -> &'static clust::CRegT {
-    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().add(0x1cusize)) }
+    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x1cusize)) }
 }
 #[inline(always)]
 pub fn crege(&self) -> &'static clust::CRegT {
-    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().add(0x20usize)) }
+    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x20usize)) }
 }
     }
 
@@ -162,7 +179,10 @@ impl crate::common::RegisterValue for AReg {
 
 
 #[doc(hidden)]
-pub struct ARegT;
+pub struct ARegT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for ARegT {}
 unsafe impl crate::common::AsPtr for ARegT {}
 impl crate::common::Reg<AReg> for ARegT {}
 
@@ -226,7 +246,10 @@ impl crate::common::RegisterValue for BReg {
 
 
 #[doc(hidden)]
-pub struct BRegT;
+pub struct BRegT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for BRegT {}
 unsafe impl crate::common::AsPtr for BRegT {}
 impl crate::common::Reg<BReg> for BRegT {}
 
@@ -290,7 +313,10 @@ impl crate::common::RegisterValue for CReg {
 
 
 #[doc(hidden)]
-pub struct CRegT;
+pub struct CRegT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for CRegT {}
 unsafe impl crate::common::AsPtr for CRegT {}
 impl crate::common::Reg<CReg> for CRegT {}
 

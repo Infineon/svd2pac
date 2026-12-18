@@ -14,24 +14,45 @@ use crate::common::{
     Write as _,
 };
 #[doc = r"Peripheral with a headerStructName"]
-unsafe impl ::core::marker::Send for super::HeaderStruct {}
-unsafe impl ::core::marker::Sync for super::HeaderStruct {}
 impl super::HeaderStruct {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
     #[doc = "Cluster that defines the base type"]
     #[inline(always)]
     pub const fn i2c2(&self) -> crate::headerstruct::I2C2 {
-        unsafe { crate::headerstruct::_I2C2::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+        unsafe {
+            crate::headerstruct::_I2C2::_svd2pac_from_ptr(
+                self._svd2pac_as_ptr().wrapping_add(0usize),
+            )
+        }
+    }
+}
+
+unsafe impl crate::common::AsPtr for super::HeaderStruct {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
     }
 }
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _I2C2;
+pub struct _I2C2 {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Cluster that defines the base type"]
 pub type I2C2 = &'static _I2C2;
@@ -50,12 +71,12 @@ impl _I2C2 {
 
     #[inline(always)]
     pub fn reg1(&self) -> &'static i2c2::Reg1T {
-        unsafe { i2c2::Reg1T::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+        unsafe { i2c2::Reg1T::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
     }
 
     #[inline(always)]
     pub fn reg2(&self) -> &'static i2c2::Reg2T {
-        unsafe { i2c2::Reg2T::from_ptr(self._svd2pac_as_ptr().add(4usize)) }
+        unsafe { i2c2::Reg2T::from_ptr(self._svd2pac_as_ptr().wrapping_add(4usize)) }
     }
 }
 
@@ -102,7 +123,10 @@ pub mod i2c2 {
     }
 
     #[doc(hidden)]
-    pub struct Reg1T;
+    pub struct Reg1T {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for Reg1T {}
     unsafe impl crate::common::AsPtr for Reg1T {}
     impl crate::common::Reg<Reg1> for Reg1T {}
 
@@ -140,7 +164,10 @@ pub mod i2c2 {
     }
 
     #[doc(hidden)]
-    pub struct Reg2T;
+    pub struct Reg2T {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for Reg2T {}
     unsafe impl crate::common::AsPtr for Reg2T {}
     impl crate::common::Reg<Reg2> for Reg2T {}
 

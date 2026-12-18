@@ -14,29 +14,34 @@ use crate::common::{
     Write as _,
 };
 #[doc = r"Fake Peripheral to test cluster and register with derivedFrom attribute"]
-unsafe impl ::core::marker::Send for super::DerivedTest {}
-unsafe impl ::core::marker::Sync for super::DerivedTest {}
 impl super::DerivedTest {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
 
     #[doc = "BaseRegister"]
     #[inline(always)]
     pub fn baseregister(&self) -> &'static self::BaseRegisterT {
-        unsafe { self::BaseRegisterT::from_ptr(self._svd2pac_as_ptr().add(4096usize)) }
+        unsafe { self::BaseRegisterT::from_ptr(self._svd2pac_as_ptr().wrapping_add(4096usize)) }
     }
 
     #[inline(always)]
     pub fn derivedregister(&self) -> &'static self::DerivedRegisterT {
-        unsafe { self::DerivedRegisterT::from_ptr(self._svd2pac_as_ptr().add(4098usize)) }
+        unsafe { self::DerivedRegisterT::from_ptr(self._svd2pac_as_ptr().wrapping_add(4098usize)) }
     }
 
     #[inline(always)]
     pub fn derivedfromfaraway(&self) -> &'static self::DerivedFromFarAwayT {
-        unsafe { self::DerivedFromFarAwayT::from_ptr(self._svd2pac_as_ptr().add(4100usize)) }
+        unsafe {
+            self::DerivedFromFarAwayT::from_ptr(self._svd2pac_as_ptr().wrapping_add(4100usize))
+        }
     }
 
     #[doc = "Cluster that defines the base type"]
@@ -44,7 +49,7 @@ impl super::DerivedTest {
     pub const fn basecluster(&self) -> crate::derivedtest::BaseClusterType {
         unsafe {
             crate::derivedtest::_BaseClusterType::_svd2pac_from_ptr(
-                self._svd2pac_as_ptr().add(0usize),
+                self._svd2pac_as_ptr().wrapping_add(0usize),
             )
         }
     }
@@ -56,7 +61,9 @@ impl super::DerivedTest {
     ) -> &'static crate::common::ClusterRegisterArray<crate::derivedtest::_BaseClusterType, 4, 0x8>
     {
         unsafe {
-            crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x8usize))
+            crate::common::ClusterRegisterArray::from_ptr(
+                self._svd2pac_as_ptr().wrapping_add(0x8usize),
+            )
         }
     }
 
@@ -64,7 +71,7 @@ impl super::DerivedTest {
     pub const fn derivedderivedcluster(&self) -> crate::derivedtest::BaseClusterType {
         unsafe {
             crate::derivedtest::_BaseClusterType::_svd2pac_from_ptr(
-                self._svd2pac_as_ptr().add(256usize),
+                self._svd2pac_as_ptr().wrapping_add(256usize),
             )
         }
     }
@@ -73,9 +80,21 @@ impl super::DerivedTest {
     pub const fn derivedfromfarawaycluster(&self) -> crate::timer::cluster1::Cluster1 {
         unsafe {
             crate::timer::cluster1::_Cluster1::_svd2pac_from_ptr(
-                self._svd2pac_as_ptr().add(512usize),
+                self._svd2pac_as_ptr().wrapping_add(512usize),
             )
         }
+    }
+}
+
+unsafe impl crate::common::AsPtr for super::DerivedTest {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
     }
 }
 
@@ -103,7 +122,10 @@ impl crate::common::RegisterValue for BaseRegister {
 }
 
 #[doc(hidden)]
-pub struct BaseRegisterT;
+pub struct BaseRegisterT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for BaseRegisterT {}
 unsafe impl crate::common::AsPtr for BaseRegisterT {}
 impl crate::common::Reg<BaseRegister> for BaseRegisterT {}
 
@@ -146,7 +168,10 @@ impl crate::common::RegisterValue for DerivedRegister {
 }
 
 #[doc(hidden)]
-pub struct DerivedRegisterT;
+pub struct DerivedRegisterT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for DerivedRegisterT {}
 unsafe impl crate::common::AsPtr for DerivedRegisterT {}
 impl crate::common::Reg<DerivedRegister> for DerivedRegisterT {}
 
@@ -184,7 +209,10 @@ impl crate::common::RegisterValue for DerivedFromFarAway {
 }
 
 #[doc(hidden)]
-pub struct DerivedFromFarAwayT;
+pub struct DerivedFromFarAwayT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for DerivedFromFarAwayT {}
 unsafe impl crate::common::AsPtr for DerivedFromFarAwayT {}
 impl crate::common::Reg<DerivedFromFarAway> for DerivedFromFarAwayT {}
 
@@ -201,7 +229,9 @@ impl crate::common::ResetValue<DerivedFromFarAway> for DerivedFromFarAwayT {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _BaseClusterType;
+pub struct _BaseClusterType {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Cluster that defines the base type"]
 pub type BaseClusterType = &'static _BaseClusterType;
@@ -220,12 +250,12 @@ impl _BaseClusterType {
 
     #[inline(always)]
     pub fn reg1(&self) -> &'static baseclustertype::Reg1T {
-        unsafe { baseclustertype::Reg1T::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+        unsafe { baseclustertype::Reg1T::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
     }
 
     #[inline(always)]
     pub fn reg2(&self) -> &'static baseclustertype::Reg2T {
-        unsafe { baseclustertype::Reg2T::from_ptr(self._svd2pac_as_ptr().add(4usize)) }
+        unsafe { baseclustertype::Reg2T::from_ptr(self._svd2pac_as_ptr().wrapping_add(4usize)) }
     }
 }
 
@@ -272,7 +302,10 @@ pub mod baseclustertype {
     }
 
     #[doc(hidden)]
-    pub struct Reg1T;
+    pub struct Reg1T {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for Reg1T {}
     unsafe impl crate::common::AsPtr for Reg1T {}
     impl crate::common::Reg<Reg1> for Reg1T {}
 
@@ -310,7 +343,10 @@ pub mod baseclustertype {
     }
 
     #[doc(hidden)]
-    pub struct Reg2T;
+    pub struct Reg2T {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for Reg2T {}
     unsafe impl crate::common::AsPtr for Reg2T {}
     impl crate::common::Reg<Reg2> for Reg2T {}
 

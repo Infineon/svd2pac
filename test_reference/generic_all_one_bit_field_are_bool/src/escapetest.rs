@@ -14,19 +14,34 @@ use crate::common::{
     Write as _,
 };
 #[doc = r"Fake peripheral containing register with characters that may need to be escaped (and some UTF-8) when documentation is inserted."]
-unsafe impl ::core::marker::Send for super::EscapeTest {}
-unsafe impl ::core::marker::Sync for super::EscapeTest {}
 impl super::EscapeTest {
+    #[inline(always)]
+    pub(crate) const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
 
     #[doc = "\\[\\]\\\"😀\"\\n\\a\\r\'𒀀𒀽"]
     #[inline(always)]
     pub fn register(&self) -> &'static self::RegisterT {
-        unsafe { self::RegisterT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+        unsafe { self::RegisterT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
+    }
+}
+
+unsafe impl crate::common::AsPtr for super::EscapeTest {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
     }
 }
 
@@ -54,7 +69,10 @@ impl crate::common::RegisterValue for Register {
 }
 
 #[doc(hidden)]
-pub struct RegisterT;
+pub struct RegisterT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for RegisterT {}
 unsafe impl crate::common::AsPtr for RegisterT {}
 impl crate::common::Reg<Register> for RegisterT {}
 

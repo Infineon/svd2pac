@@ -17,13 +17,17 @@ use crate::common::{
 };
 #[doc = r"{{peri.description | svd_description_to_doc}}"]
 {% set peri_struct = peri.struct_id -%}
-unsafe impl ::core::marker::Send for super::{{ peri_struct }} {}
-unsafe impl ::core::marker::Sync for super::{{ peri_struct }} {}
 impl super::{{ peri_struct }} {
+    #[inline(always)]
+    {% if ws_mode %}#[doc(hidden)]
+    pub{% else %}pub(crate){% endif %} const unsafe fn _svd2pac_from_ptr(ptr: *mut u8) -> &'static Self {
+        &*(ptr as *const _)
+    }
+
     #[allow(unused)]
     #[inline(always)]
     pub(crate) const fn _svd2pac_as_ptr(&self) -> *mut u8 {
-        self.ptr
+        self as *const Self as *mut u8
     }
 
 {%- for register_name,reg in peri.registers %}
@@ -32,6 +36,18 @@ impl super::{{ peri_struct }} {
 {% for cluster_name,cluster in peri.clusters -%}
 {{<cluster_func types_mod="self" cluster={cluster} workspace_mode={ws_mode} package_name={pkg_name} current_module_id={peri.module_id} />}}
 {% endfor %}
+}
+
+unsafe impl crate::common::AsPtr for super::{{ peri_struct }} {
+    #[inline(always)]
+    fn as_ptr(&self) -> *mut u8 {
+        self._svd2pac_as_ptr()
+    }
+
+    #[inline(always)]
+    unsafe fn from_ptr(ptr: *mut u8) -> &'static Self {
+        Self::_svd2pac_from_ptr(ptr)
+    }
 }
 {% for register_name,reg in peri.registers -%}
 {{<register_struct reg={reg} />}}

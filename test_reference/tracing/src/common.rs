@@ -91,14 +91,15 @@ impl WriteBitfield for RW {}
 impl WriteBitfield for W {}
 
 /// Trait for the `as_ptr` and `from_ptr` methods,
-/// allowing register and cluster types to be converted to and from raw pointers.
+/// allowing peripheral, register and cluster types to be converted to and from raw pointers.
 ///
 /// # Safety
 ///
-/// This trait is intended to be implemented by register and cluster types. The
-/// `as_ptr` method must return a valid pointer to the register's MMIO address,
-/// and calling `from_ptr` with the result of `as_ptr` (and vice versa) must
-/// correctly roundtrip.
+/// This trait is intended to be implemented by peripheral, register and cluster types. The
+/// `as_ptr` method must return a valid pointer to the MMIO address of the item, and calling
+/// `from_ptr` with the result of `as_ptr` (and vice versa) must correctly roundtrip.
+/// Peripherals, registers and clusters are zero-sized types handed out by reference,
+/// so the pointer passed to `from_ptr` must never be null.
 pub unsafe trait AsPtr: Sized {
     /// Returns a raw pointer with the address of `self`.
     fn as_ptr(&self) -> *mut u8 {
@@ -684,6 +685,12 @@ where
 /// An array of identical register clusters.
 pub struct ClusterRegisterArray<T: Sized, const DIM: usize, const DIM_INCREMENT: usize> {
     _t: ::core::marker::PhantomData<T>,
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+
+unsafe impl<T: Sized, const DIM: usize, const DIM_INCREMENT: usize> Sync
+    for ClusterRegisterArray<T, DIM, DIM_INCREMENT>
+{
 }
 
 impl<T: Sized, const DIM: usize, const DIM_INCREMENT: usize>
@@ -723,7 +730,7 @@ impl<T: Sized, const DIM: usize, const DIM_INCREMENT: usize>
     /// `index` must be less than `DIM`.
     #[inline(always)]
     pub const unsafe fn get_unchecked(&self, index: usize) -> &T {
-        &*(self.as_ptr().add(index * DIM_INCREMENT) as *const _)
+        &*(self.as_ptr().wrapping_add(index * DIM_INCREMENT) as *const _)
     }
 
     #[inline(always)]
