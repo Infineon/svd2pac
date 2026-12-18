@@ -49,7 +49,11 @@ pub mod {{module_name}};
 #[cfg(feature = "{{feature_name}}")]
 #[doc = "{{p.description | svd_description_to_doc}}"]
 #[non_exhaustive]
-pub struct {{ peri_struct }} {}
+pub struct {{ peri_struct }} {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+#[cfg(feature = "{{feature_name}}")]
+unsafe impl ::core::marker::Sync for {{ peri_struct }} {}
 {%- endif -%}
 {# Peripheral instances #}
 {%- set module_struct = p.struct_id -%}

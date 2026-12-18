@@ -122,7 +122,10 @@ impl crate::common::RegisterValue for Reg1 {
 
 
 #[doc(hidden)]
-pub struct Reg1T;
+pub struct Reg1T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg1T {}
 unsafe impl crate::common::AsPtr for Reg1T {}
 impl crate::common::Reg<Reg1> for Reg1T {}
 
@@ -167,7 +170,10 @@ impl crate::common::RegisterValue for RegBitfieldRaw {
 
 
 #[doc(hidden)]
-pub struct RegBitfieldRawT;
+pub struct RegBitfieldRawT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for RegBitfieldRawT {}
 unsafe impl crate::common::AsPtr for RegBitfieldRawT {}
 impl crate::common::Reg<RegBitfieldRaw> for RegBitfieldRawT {}
 
@@ -224,7 +230,10 @@ impl crate::common::RegisterValue for Reg16BitEnum {
 
 
 #[doc(hidden)]
-pub struct Reg16BitEnumT;
+pub struct Reg16BitEnumT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg16BitEnumT {}
 unsafe impl crate::common::AsPtr for Reg16BitEnumT {}
 impl crate::common::Reg<Reg16BitEnum> for Reg16BitEnumT {}
 
@@ -374,7 +383,10 @@ impl crate::common::RegisterValue for Reg8BitRaw {
 
 
 #[doc(hidden)]
-pub struct Reg8BitRawT;
+pub struct Reg8BitRawT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg8BitRawT {}
 unsafe impl crate::common::AsPtr for Reg8BitRawT {}
 impl crate::common::Reg<Reg8BitRaw> for Reg8BitRawT {}
 
@@ -419,7 +431,10 @@ impl crate::common::RegisterValue for Reg16BitRaw {
 
 
 #[doc(hidden)]
-pub struct Reg16BitRawT;
+pub struct Reg16BitRawT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg16BitRawT {}
 unsafe impl crate::common::AsPtr for Reg16BitRawT {}
 impl crate::common::Reg<Reg16BitRaw> for Reg16BitRawT {}
 
@@ -464,7 +479,10 @@ impl crate::common::RegisterValue for Reg32BitRaw {
 
 
 #[doc(hidden)]
-pub struct Reg32BitRawT;
+pub struct Reg32BitRawT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg32BitRawT {}
 unsafe impl crate::common::AsPtr for Reg32BitRawT {}
 impl crate::common::Reg<Reg32BitRaw> for Reg32BitRawT {}
 
@@ -509,7 +527,10 @@ impl crate::common::RegisterValue for RegEnumValue {
 
 
 #[doc(hidden)]
-pub struct RegEnumValueT;
+pub struct RegEnumValueT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for RegEnumValueT {}
 unsafe impl crate::common::AsPtr for RegEnumValueT {}
 impl crate::common::Reg<RegEnumValue> for RegEnumValueT {}
 
@@ -953,7 +974,9 @@ pub mod regenumvalue {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _Uart;
+pub struct _Uart {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Cluster to test when peripheral has same name as register"]
 pub type Uart = &'static _Uart;
@@ -1025,7 +1048,10 @@ impl crate::common::RegisterValue for Uart {
 
 
 #[doc(hidden)]
-pub struct UartT;
+pub struct UartT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for UartT {}
 unsafe impl crate::common::AsPtr for UartT {}
 impl crate::common::Reg<Uart> for UartT {}
 

@@ -685,6 +685,12 @@ where
 /// An array of identical register clusters.
 pub struct ClusterRegisterArray<T: Sized, const DIM: usize, const DIM_INCREMENT: usize> {
     _t: ::core::marker::PhantomData<T>,
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+
+unsafe impl<T: Sized, const DIM: usize, const DIM_INCREMENT: usize> Sync
+    for ClusterRegisterArray<T, DIM, DIM_INCREMENT>
+{
 }
 
 impl<T: Sized, const DIM: usize, const DIM_INCREMENT: usize>

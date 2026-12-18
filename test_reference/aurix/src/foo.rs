@@ -74,7 +74,10 @@ impl crate::common::RegisterValue for In {
 
 
 #[doc(hidden)]
-pub struct InT;
+pub struct InT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for InT {}
 unsafe impl crate::common::AsPtr for InT {}
 impl crate::common::Reg<In> for InT {}
 

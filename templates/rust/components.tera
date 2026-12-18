@@ -103,7 +103,10 @@ impl crate::common::RegisterValue for {{reg_struct_name}} {
 
 
 #[doc(hidden)]
-pub struct {{reg_struct_name}}T;
+pub struct {{reg_struct_name}}T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for {{reg_struct_name}}T {}
 unsafe impl crate::common::AsPtr for {{reg_struct_name}}T {}
 impl crate::common::Reg<{{reg_struct_name}}> for {{reg_struct_name}}T {}
 
@@ -254,7 +257,9 @@ pub fn {{func_name | to_func_id}}(&self) -> {{cluster_struct_path}} {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _{{ cluster_struct }};
+pub struct _{{ cluster_struct }} {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 {{<doc_attribute documentation={cluster.description} />}}
 pub type {{ cluster_struct }} = &'static _{{ cluster_struct }};
 

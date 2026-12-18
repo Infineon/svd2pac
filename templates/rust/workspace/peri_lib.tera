@@ -67,7 +67,10 @@ impl {{ peri_struct }} {
 {%- else %}
 #[doc = "{{peri.description | svd_description_to_doc}}"]
 #[non_exhaustive]
-pub struct {{ peri_struct }} {}
+pub struct {{ peri_struct }} {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for {{ peri_struct }} {}
 {%- endif %}
 
 pub mod {{ peri.module_id }};

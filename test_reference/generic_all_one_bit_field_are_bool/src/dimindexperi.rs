@@ -76,7 +76,9 @@ unsafe impl crate::common::AsPtr for super::DimIndexPeri {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _Clust;
+pub struct _Clust {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Array cluster index"]
 pub type Clust = &'static _Clust;
@@ -200,7 +202,10 @@ pub mod clust {
     }
 
     #[doc(hidden)]
-    pub struct ARegT;
+    pub struct ARegT {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for ARegT {}
     unsafe impl crate::common::AsPtr for ARegT {}
     impl crate::common::Reg<AReg> for ARegT {}
 
@@ -274,7 +279,10 @@ pub mod clust {
     }
 
     #[doc(hidden)]
-    pub struct BRegT;
+    pub struct BRegT {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for BRegT {}
     unsafe impl crate::common::AsPtr for BRegT {}
     impl crate::common::Reg<BReg> for BRegT {}
 
@@ -342,7 +350,10 @@ pub mod clust {
     }
 
     #[doc(hidden)]
-    pub struct CRegT;
+    pub struct CRegT {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for CRegT {}
     unsafe impl crate::common::AsPtr for CRegT {}
     impl crate::common::Reg<CReg> for CRegT {}
 

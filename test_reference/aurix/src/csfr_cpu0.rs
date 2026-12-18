@@ -7387,7 +7387,10 @@ impl crate::common::RegisterValue for DprDpRyL {
 
 
 #[doc(hidden)]
-pub struct DprDpRyLT;
+pub struct DprDpRyLT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for DprDpRyLT {}
 unsafe impl crate::common::AsPtr for DprDpRyLT {}
 impl crate::common::Reg<DprDpRyL> for DprDpRyLT {}
 
@@ -7437,7 +7440,10 @@ impl crate::common::RegisterValue for DprDpRyU {
 
 
 #[doc(hidden)]
-pub struct DprDpRyUT;
+pub struct DprDpRyUT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for DprDpRyUT {}
 unsafe impl crate::common::AsPtr for DprDpRyUT {}
 impl crate::common::Reg<DprDpRyU> for DprDpRyUT {}
 
@@ -7488,7 +7494,10 @@ impl crate::common::RegisterValue for CprCpRyL {
 
 
 #[doc(hidden)]
-pub struct CprCpRyLT;
+pub struct CprCpRyLT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for CprCpRyLT {}
 unsafe impl crate::common::AsPtr for CprCpRyLT {}
 impl crate::common::Reg<CprCpRyL> for CprCpRyLT {}
 
@@ -7538,7 +7547,10 @@ impl crate::common::RegisterValue for CprCpRyU {
 
 
 #[doc(hidden)]
-pub struct CprCpRyUT;
+pub struct CprCpRyUT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for CprCpRyUT {}
 unsafe impl crate::common::AsPtr for CprCpRyUT {}
 impl crate::common::Reg<CprCpRyU> for CprCpRyUT {}
 
@@ -7589,7 +7601,10 @@ impl crate::common::RegisterValue for TpsCon {
 
 
 #[doc(hidden)]
-pub struct TpsConT;
+pub struct TpsConT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsConT {}
 unsafe impl crate::common::AsPtr for TpsConT {}
 impl crate::common::Reg<TpsCon> for TpsConT {}
 
@@ -7654,7 +7669,10 @@ impl crate::common::RegisterValue for TpsTimer {
 
 
 #[doc(hidden)]
-pub struct TpsTimerT;
+pub struct TpsTimerT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsTimerT {}
 unsafe impl crate::common::AsPtr for TpsTimerT {}
 impl crate::common::Reg<TpsTimer> for TpsTimerT {}
 
@@ -7705,7 +7723,10 @@ impl crate::common::RegisterValue for TpsExtimEntryLval {
 
 
 #[doc(hidden)]
-pub struct TpsExtimEntryLvalT;
+pub struct TpsExtimEntryLvalT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsExtimEntryLvalT {}
 unsafe impl crate::common::AsPtr for TpsExtimEntryLvalT {}
 impl crate::common::Reg<TpsExtimEntryLval> for TpsExtimEntryLvalT {}
 
@@ -7755,7 +7776,10 @@ impl crate::common::RegisterValue for TpsExtimEntryCval {
 
 
 #[doc(hidden)]
-pub struct TpsExtimEntryCvalT;
+pub struct TpsExtimEntryCvalT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsExtimEntryCvalT {}
 unsafe impl crate::common::AsPtr for TpsExtimEntryCvalT {}
 impl crate::common::Reg<TpsExtimEntryCval> for TpsExtimEntryCvalT {}
 
@@ -7805,7 +7829,10 @@ impl crate::common::RegisterValue for TpsExtimExitLval {
 
 
 #[doc(hidden)]
-pub struct TpsExtimExitLvalT;
+pub struct TpsExtimExitLvalT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsExtimExitLvalT {}
 unsafe impl crate::common::AsPtr for TpsExtimExitLvalT {}
 impl crate::common::Reg<TpsExtimExitLval> for TpsExtimExitLvalT {}
 
@@ -7855,7 +7882,10 @@ impl crate::common::RegisterValue for TpsExtimExitCval {
 
 
 #[doc(hidden)]
-pub struct TpsExtimExitCvalT;
+pub struct TpsExtimExitCvalT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsExtimExitCvalT {}
 unsafe impl crate::common::AsPtr for TpsExtimExitCvalT {}
 impl crate::common::Reg<TpsExtimExitCval> for TpsExtimExitCvalT {}
 
@@ -7905,7 +7935,10 @@ impl crate::common::RegisterValue for TpsExtimClassEn {
 
 
 #[doc(hidden)]
-pub struct TpsExtimClassEnT;
+pub struct TpsExtimClassEnT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsExtimClassEnT {}
 unsafe impl crate::common::AsPtr for TpsExtimClassEnT {}
 impl crate::common::Reg<TpsExtimClassEn> for TpsExtimClassEnT {}
 
@@ -7955,7 +7988,10 @@ impl crate::common::RegisterValue for TpsExtimStat {
 
 
 #[doc(hidden)]
-pub struct TpsExtimStatT;
+pub struct TpsExtimStatT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsExtimStatT {}
 unsafe impl crate::common::AsPtr for TpsExtimStatT {}
 impl crate::common::Reg<TpsExtimStat> for TpsExtimStatT {}
 
@@ -8030,7 +8066,10 @@ impl crate::common::RegisterValue for TpsExtimFcx {
 
 
 #[doc(hidden)]
-pub struct TpsExtimFcxT;
+pub struct TpsExtimFcxT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TpsExtimFcxT {}
 unsafe impl crate::common::AsPtr for TpsExtimFcxT {}
 impl crate::common::Reg<TpsExtimFcx> for TpsExtimFcxT {}
 
@@ -8081,7 +8120,10 @@ impl crate::common::RegisterValue for FpuTrapCon {
 
 
 #[doc(hidden)]
-pub struct FpuTrapConT;
+pub struct FpuTrapConT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for FpuTrapConT {}
 unsafe impl crate::common::AsPtr for FpuTrapConT {}
 impl crate::common::Reg<FpuTrapCon> for FpuTrapConT {}
 
@@ -8290,7 +8332,10 @@ impl crate::common::RegisterValue for FpuTrapPc {
 
 
 #[doc(hidden)]
-pub struct FpuTrapPcT;
+pub struct FpuTrapPcT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for FpuTrapPcT {}
 unsafe impl crate::common::AsPtr for FpuTrapPcT {}
 impl crate::common::Reg<FpuTrapPc> for FpuTrapPcT {}
 
@@ -8340,7 +8385,10 @@ impl crate::common::RegisterValue for FpuTrapOpc {
 
 
 #[doc(hidden)]
-pub struct FpuTrapOpcT;
+pub struct FpuTrapOpcT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for FpuTrapOpcT {}
 unsafe impl crate::common::AsPtr for FpuTrapOpcT {}
 impl crate::common::Reg<FpuTrapOpc> for FpuTrapOpcT {}
 
@@ -8499,7 +8547,10 @@ impl crate::common::RegisterValue for FpuTrapSrc1 {
 
 
 #[doc(hidden)]
-pub struct FpuTrapSrc1T;
+pub struct FpuTrapSrc1T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for FpuTrapSrc1T {}
 unsafe impl crate::common::AsPtr for FpuTrapSrc1T {}
 impl crate::common::Reg<FpuTrapSrc1> for FpuTrapSrc1T {}
 
@@ -8549,7 +8600,10 @@ impl crate::common::RegisterValue for FpuTrapSrc2 {
 
 
 #[doc(hidden)]
-pub struct FpuTrapSrc2T;
+pub struct FpuTrapSrc2T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for FpuTrapSrc2T {}
 unsafe impl crate::common::AsPtr for FpuTrapSrc2T {}
 impl crate::common::Reg<FpuTrapSrc2> for FpuTrapSrc2T {}
 
@@ -8599,7 +8653,10 @@ impl crate::common::RegisterValue for FpuTrapSrc3 {
 
 
 #[doc(hidden)]
-pub struct FpuTrapSrc3T;
+pub struct FpuTrapSrc3T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for FpuTrapSrc3T {}
 unsafe impl crate::common::AsPtr for FpuTrapSrc3T {}
 impl crate::common::Reg<FpuTrapSrc3> for FpuTrapSrc3T {}
 
@@ -8650,7 +8707,10 @@ impl crate::common::RegisterValue for TrTRiEvt {
 
 
 #[doc(hidden)]
-pub struct TrTRiEvtT;
+pub struct TrTRiEvtT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TrTRiEvtT {}
 unsafe impl crate::common::AsPtr for TrTRiEvtT {}
 impl crate::common::Reg<TrTRiEvt> for TrTRiEvtT {}
 
@@ -9090,7 +9150,10 @@ impl crate::common::RegisterValue for TrTRiAdr {
 
 
 #[doc(hidden)]
-pub struct TrTRiAdrT;
+pub struct TrTRiAdrT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TrTRiAdrT {}
 unsafe impl crate::common::AsPtr for TrTRiAdrT {}
 impl crate::common::Reg<TrTRiAdr> for TrTRiAdrT {}
 

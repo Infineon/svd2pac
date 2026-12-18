@@ -122,7 +122,10 @@ impl crate::common::RegisterValue for BaseRegister {
 }
 
 #[doc(hidden)]
-pub struct BaseRegisterT;
+pub struct BaseRegisterT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for BaseRegisterT {}
 unsafe impl crate::common::AsPtr for BaseRegisterT {}
 impl crate::common::Reg<BaseRegister> for BaseRegisterT {}
 
@@ -165,7 +168,10 @@ impl crate::common::RegisterValue for DerivedRegister {
 }
 
 #[doc(hidden)]
-pub struct DerivedRegisterT;
+pub struct DerivedRegisterT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for DerivedRegisterT {}
 unsafe impl crate::common::AsPtr for DerivedRegisterT {}
 impl crate::common::Reg<DerivedRegister> for DerivedRegisterT {}
 
@@ -203,7 +209,10 @@ impl crate::common::RegisterValue for DerivedFromFarAway {
 }
 
 #[doc(hidden)]
-pub struct DerivedFromFarAwayT;
+pub struct DerivedFromFarAwayT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for DerivedFromFarAwayT {}
 unsafe impl crate::common::AsPtr for DerivedFromFarAwayT {}
 impl crate::common::Reg<DerivedFromFarAway> for DerivedFromFarAwayT {}
 
@@ -220,7 +229,9 @@ impl crate::common::ResetValue<DerivedFromFarAway> for DerivedFromFarAwayT {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _BaseClusterType;
+pub struct _BaseClusterType {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Cluster that defines the base type"]
 pub type BaseClusterType = &'static _BaseClusterType;
@@ -291,7 +302,10 @@ pub mod baseclustertype {
     }
 
     #[doc(hidden)]
-    pub struct Reg1T;
+    pub struct Reg1T {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for Reg1T {}
     unsafe impl crate::common::AsPtr for Reg1T {}
     impl crate::common::Reg<Reg1> for Reg1T {}
 
@@ -329,7 +343,10 @@ pub mod baseclustertype {
     }
 
     #[doc(hidden)]
-    pub struct Reg2T;
+    pub struct Reg2T {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for Reg2T {}
     unsafe impl crate::common::AsPtr for Reg2T {}
     impl crate::common::Reg<Reg2> for Reg2T {}
 

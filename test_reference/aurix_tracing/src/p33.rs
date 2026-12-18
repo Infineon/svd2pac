@@ -47,7 +47,9 @@ unsafe impl crate::common::AsPtr for super::P33 {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _I2C2;
+pub struct _I2C2 {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Cluster that defines the base type"]
 pub type I2C2 = &'static _I2C2;
@@ -124,7 +126,10 @@ impl crate::common::RegisterValue for Reg1 {
 
 
 #[doc(hidden)]
-pub struct Reg1T;
+pub struct Reg1T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg1T {}
 unsafe impl crate::common::AsPtr for Reg1T {}
 impl crate::common::Reg<Reg1> for Reg1T {}
 
@@ -168,7 +173,10 @@ impl crate::common::RegisterValue for Reg2 {
 
 
 #[doc(hidden)]
-pub struct Reg2T;
+pub struct Reg2T {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Reg2T {}
 unsafe impl crate::common::AsPtr for Reg2T {}
 impl crate::common::Reg<Reg2> for Reg2T {}
 

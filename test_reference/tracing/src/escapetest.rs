@@ -69,7 +69,10 @@ impl crate::common::RegisterValue for Register {
 }
 
 #[doc(hidden)]
-pub struct RegisterT;
+pub struct RegisterT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for RegisterT {}
 unsafe impl crate::common::AsPtr for RegisterT {}
 impl crate::common::Reg<Register> for RegisterT {}
 

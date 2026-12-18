@@ -167,7 +167,10 @@ impl crate::common::RegisterValue for BitfieldReg {
 }
 
 #[doc(hidden)]
-pub struct BitfieldRegT;
+pub struct BitfieldRegT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for BitfieldRegT {}
 unsafe impl crate::common::AsPtr for BitfieldRegT {}
 impl crate::common::Reg<BitfieldReg> for BitfieldRegT {}
 
@@ -430,7 +433,10 @@ impl crate::common::RegisterValue for Sr {
 }
 
 #[doc(hidden)]
-pub struct SrT;
+pub struct SrT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for SrT {}
 unsafe impl crate::common::AsPtr for SrT {}
 impl crate::common::Reg<Sr> for SrT {}
 
@@ -796,7 +802,10 @@ impl crate::common::RegisterValue for Int {
 }
 
 #[doc(hidden)]
-pub struct IntT;
+pub struct IntT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for IntT {}
 unsafe impl crate::common::AsPtr for IntT {}
 impl crate::common::Reg<Int> for IntT {}
 
@@ -950,7 +959,10 @@ impl crate::common::RegisterValue for NobitfieldReg {
 }
 
 #[doc(hidden)]
-pub struct NobitfieldRegT;
+pub struct NobitfieldRegT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for NobitfieldRegT {}
 unsafe impl crate::common::AsPtr for NobitfieldRegT {}
 impl crate::common::Reg<NobitfieldReg> for NobitfieldRegT {}
 
@@ -989,7 +1001,10 @@ impl crate::common::RegisterValue for Match {
 }
 
 #[doc(hidden)]
-pub struct MatchT;
+pub struct MatchT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for MatchT {}
 unsafe impl crate::common::AsPtr for MatchT {}
 impl crate::common::Reg<Match> for MatchT {}
 
@@ -1028,7 +1043,10 @@ impl crate::common::RegisterValue for PrescaleRd {
 }
 
 #[doc(hidden)]
-pub struct PrescaleRdT;
+pub struct PrescaleRdT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for PrescaleRdT {}
 unsafe impl crate::common::AsPtr for PrescaleRdT {}
 impl crate::common::Reg<PrescaleRd> for PrescaleRdT {}
 
@@ -1066,7 +1084,10 @@ impl crate::common::RegisterValue for PrescaleWr {
 }
 
 #[doc(hidden)]
-pub struct PrescaleWrT;
+pub struct PrescaleWrT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for PrescaleWrT {}
 unsafe impl crate::common::AsPtr for PrescaleWrT {}
 impl crate::common::Reg<PrescaleWr> for PrescaleWrT {}
 
@@ -1104,7 +1125,10 @@ impl crate::common::RegisterValue for Arrayreg {
 }
 
 #[doc(hidden)]
-pub struct ArrayregT;
+pub struct ArrayregT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for ArrayregT {}
 unsafe impl crate::common::AsPtr for ArrayregT {}
 impl crate::common::Reg<Arrayreg> for ArrayregT {}
 
@@ -1143,7 +1167,10 @@ impl crate::common::RegisterValue for BitfieldRegAltGroup {
 }
 
 #[doc(hidden)]
-pub struct BitfieldRegAltGroupT;
+pub struct BitfieldRegAltGroupT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for BitfieldRegAltGroupT {}
 unsafe impl crate::common::AsPtr for BitfieldRegAltGroupT {}
 impl crate::common::Reg<BitfieldRegAltGroup> for BitfieldRegAltGroupT {}
 
@@ -1182,7 +1209,10 @@ impl crate::common::RegisterValue for Register64Bit {
 }
 
 #[doc(hidden)]
-pub struct Register64BitT;
+pub struct Register64BitT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for Register64BitT {}
 unsafe impl crate::common::AsPtr for Register64BitT {}
 impl crate::common::Reg<Register64Bit> for Register64BitT {}
 
@@ -1298,7 +1328,10 @@ impl crate::common::RegisterValue for RegisterWithDoubleUnderscore {
 }
 
 #[doc(hidden)]
-pub struct RegisterWithDoubleUnderscoreT;
+pub struct RegisterWithDoubleUnderscoreT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for RegisterWithDoubleUnderscoreT {}
 unsafe impl crate::common::AsPtr for RegisterWithDoubleUnderscoreT {}
 impl crate::common::Reg<RegisterWithDoubleUnderscore> for RegisterWithDoubleUnderscoreT {}
 
@@ -1354,7 +1387,10 @@ impl crate::common::RegisterValue for Timer {
 }
 
 #[doc(hidden)]
-pub struct TimerT;
+pub struct TimerT {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
+unsafe impl ::core::marker::Sync for TimerT {}
 unsafe impl crate::common::AsPtr for TimerT {}
 impl crate::common::Reg<Timer> for TimerT {}
 
@@ -1371,7 +1407,9 @@ impl crate::common::ResetValue<Timer> for TimerT {
 
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _Cluster1;
+pub struct _Cluster1 {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Test Cluster"]
 pub type Cluster1 = &'static _Cluster1;
@@ -1457,7 +1495,10 @@ pub mod cluster1 {
     }
 
     #[doc(hidden)]
-    pub struct CrT;
+    pub struct CrT {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for CrT {}
     unsafe impl crate::common::AsPtr for CrT {}
     impl crate::common::Reg<Cr> for CrT {}
 
@@ -1537,7 +1578,9 @@ pub mod cluster1 {
     }
     #[doc(hidden)]
     #[non_exhaustive]
-    pub struct _Cluster1;
+    pub struct _Cluster1 {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
 
     #[doc = "A cluster inside another cluster"]
     pub type Cluster1 = &'static _Cluster1;
@@ -1603,7 +1646,10 @@ pub mod cluster1 {
         }
 
         #[doc(hidden)]
-        pub struct NestedRegT;
+        pub struct NestedRegT {
+            _marker: ::core::cell::UnsafeCell<()>,
+        }
+        unsafe impl ::core::marker::Sync for NestedRegT {}
         unsafe impl crate::common::AsPtr for NestedRegT {}
         impl crate::common::Reg<NestedReg> for NestedRegT {}
 
@@ -1620,7 +1666,9 @@ pub mod cluster1 {
     }
     #[doc(hidden)]
     #[non_exhaustive]
-    pub struct _HsslHssl;
+    pub struct _HsslHssl {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
 
     #[doc = "HSSL"]
     pub type HsslHssl = &'static _HsslHssl;
@@ -1675,7 +1723,9 @@ pub mod cluster1 {
         };
         #[doc(hidden)]
         #[non_exhaustive]
-        pub struct _HsslHsslCh;
+        pub struct _HsslHsslCh {
+            _marker: ::core::cell::UnsafeCell<()>,
+        }
 
         #[doc = "CH"]
         pub type HsslHsslCh = &'static _HsslHsslCh;
@@ -1745,7 +1795,10 @@ pub mod cluster1 {
             }
 
             #[doc(hidden)]
-            pub struct HssLxCoKyT;
+            pub struct HssLxCoKyT {
+                _marker: ::core::cell::UnsafeCell<()>,
+            }
+            unsafe impl ::core::marker::Sync for HssLxCoKyT {}
             unsafe impl crate::common::AsPtr for HssLxCoKyT {}
             impl crate::common::Reg<HssLxCoKy> for HssLxCoKyT {}
 
@@ -1764,7 +1817,9 @@ pub mod cluster1 {
 }
 #[doc(hidden)]
 #[non_exhaustive]
-pub struct _ClusterDim;
+pub struct _ClusterDim {
+    _marker: ::core::cell::UnsafeCell<()>,
+}
 
 #[doc = "Test Cluster array"]
 pub type ClusterDim = &'static _ClusterDim;
@@ -1830,7 +1885,10 @@ pub mod clusterdim {
     }
 
     #[doc(hidden)]
-    pub struct CrT;
+    pub struct CrT {
+        _marker: ::core::cell::UnsafeCell<()>,
+    }
+    unsafe impl ::core::marker::Sync for CrT {}
     unsafe impl crate::common::AsPtr for CrT {}
     impl crate::common::Reg<Cr> for CrT {}
 
