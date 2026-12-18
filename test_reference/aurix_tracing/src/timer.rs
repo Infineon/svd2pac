@@ -29,96 +29,96 @@ impl super::Timer {
 #[doc = "Register to test basic bitfield features"]
 #[inline(always)]
 pub fn bitfield_reg(&self) -> &'static self::BitfieldRegT {
-    unsafe {   self::BitfieldRegT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   self::BitfieldRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
 
 
 #[doc = "Status Register"]
 #[inline(always)]
 pub fn sr(&self) -> &'static self::SrT {
-    unsafe {   self::SrT::from_ptr(self._svd2pac_as_ptr().add(4usize)) }
+    unsafe {   self::SrT::from_ptr(self._svd2pac_as_ptr().wrapping_add(4usize)) }
 }
 
 
 #[doc = "Interrupt Register"]
 #[inline(always)]
 pub fn int(&self) -> &'static self::IntT {
-    unsafe {   self::IntT::from_ptr(self._svd2pac_as_ptr().add(16usize)) }
+    unsafe {   self::IntT::from_ptr(self._svd2pac_as_ptr().wrapping_add(16usize)) }
 }
 
 
 #[doc = "The Counter Register reflects the actual Value of the Timer/Counter"]
 #[inline(always)]
 pub fn nobitfield_reg(&self) -> &'static self::NobitfieldRegT {
-    unsafe {   self::NobitfieldRegT::from_ptr(self._svd2pac_as_ptr().add(32usize)) }
+    unsafe {   self::NobitfieldRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(32usize)) }
 }
 
 
 #[doc = "The Match Register stores the compare Value for the MATCH condition"]
 #[inline(always)]
 pub fn r#match(&self) -> &'static self::MatchT {
-    unsafe {   self::MatchT::from_ptr(self._svd2pac_as_ptr().add(36usize)) }
+    unsafe {   self::MatchT::from_ptr(self._svd2pac_as_ptr().wrapping_add(36usize)) }
 }
 
 
 #[doc = "The Prescale Register stores the Value for the prescaler. The cont event gets divided by this value"]
 #[inline(always)]
 pub fn prescale_rd(&self) -> &'static self::PrescaleRdT {
-    unsafe {   self::PrescaleRdT::from_ptr(self._svd2pac_as_ptr().add(40usize)) }
+    unsafe {   self::PrescaleRdT::from_ptr(self._svd2pac_as_ptr().wrapping_add(40usize)) }
 }
 
 
 #[doc = "The Prescale Register stores the Value for the prescaler. The cont event gets divided by this value"]
 #[inline(always)]
 pub fn prescale_wr(&self) -> &'static self::PrescaleWrT {
-    unsafe {   self::PrescaleWrT::from_ptr(self._svd2pac_as_ptr().add(44usize)) }
+    unsafe {   self::PrescaleWrT::from_ptr(self._svd2pac_as_ptr().wrapping_add(44usize)) }
 }
 
 
 #[doc = "Array of register"]
 #[inline(always)]
 pub const fn arrayreg(&self) -> &'static crate::common::ClusterRegisterArray<self::ArrayregT, 4, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x50usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x50usize)) }
 }
 
 
 #[doc = "Another defintion register using alternate group"]
 #[inline(always)]
 pub fn bitfield_reg_alt_group(&self) -> &'static self::BitfieldRegAltGroupT {
-    unsafe {   self::BitfieldRegAltGroupT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   self::BitfieldRegAltGroupT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
 
 
 #[doc = "64 bit register"]
 #[inline(always)]
 pub fn register64bit(&self) -> &'static self::Register64BitT {
-    unsafe {   self::Register64BitT::from_ptr(self._svd2pac_as_ptr().add(96usize)) }
+    unsafe {   self::Register64BitT::from_ptr(self._svd2pac_as_ptr().wrapping_add(96usize)) }
 }
 
 
 #[doc = "Register with double underscore in name"]
 #[inline(always)]
 pub fn register_with_double_underscore(&self) -> &'static self::RegisterWithDoubleUnderscoreT {
-    unsafe {   self::RegisterWithDoubleUnderscoreT::from_ptr(self._svd2pac_as_ptr().add(112usize)) }
+    unsafe {   self::RegisterWithDoubleUnderscoreT::from_ptr(self._svd2pac_as_ptr().wrapping_add(112usize)) }
 }
 
 
 #[doc = "Register to test when peripheral has same name as register"]
 #[inline(always)]
 pub fn timer(&self) -> &'static self::TimerT {
-    unsafe {   self::TimerT::from_ptr(self._svd2pac_as_ptr().add(8192usize)) }
+    unsafe {   self::TimerT::from_ptr(self._svd2pac_as_ptr().wrapping_add(8192usize)) }
 }
 
 #[doc = "Test Cluster"]
 #[inline(always)]
 pub const fn cluster1(&self) -> crate::timer::Cluster1{
-    unsafe {   crate::timer::_Cluster1::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(256usize)) }
+    unsafe {   crate::timer::_Cluster1::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(256usize)) }
 }
 
 #[doc = "Test Cluster array"]
 #[inline(always)]
 pub fn clusterdim(&self) -> &'static crate::common::ClusterRegisterArray<crate::timer::_ClusterDim, 4, 0x100> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x1000usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x1000usize)) }
 }
 
 }
@@ -1348,19 +1348,19 @@ impl _Cluster1 {
     
 #[inline(always)]
 pub fn cr(&self) -> &'static cluster1::CrT {
-    unsafe {   cluster1::CrT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   cluster1::CrT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
     
 #[doc = "A cluster inside another cluster"]
 #[inline(always)]
 pub const fn cluster1(&self) -> crate::timer::cluster1::Cluster1{
-    unsafe {   crate::timer::cluster1::_Cluster1::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(256usize)) }
+    unsafe {   crate::timer::cluster1::_Cluster1::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(256usize)) }
 }
     
 #[doc = "HSSL"]
 #[inline(always)]
 pub const fn hssl(&self) -> crate::timer::cluster1::HsslHssl{
-    unsafe {   crate::timer::cluster1::_HsslHssl::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(512usize)) }
+    unsafe {   crate::timer::cluster1::_HsslHssl::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(512usize)) }
 }
     }
 
@@ -1509,7 +1509,7 @@ impl _Cluster1 {
     
 #[inline(always)]
 pub fn nestedreg(&self) -> &'static cluster1::NestedRegT {
-    unsafe {   cluster1::NestedRegT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   cluster1::NestedRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
     }
 
@@ -1601,7 +1601,7 @@ impl _HsslHssl {
 #[doc = "CH"]
 #[inline(always)]
 pub fn ch(&self) -> &'static crate::common::ClusterRegisterArray<crate::timer::cluster1::hssl_hssl::_HsslHsslCh, 2, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
     }
 
@@ -1648,7 +1648,7 @@ impl _HsslHsslCh {
 #[doc = "HSSL0 Channel 0 OK Service Request\n resetvalue={Application Reset:0x0}"]
 #[inline(always)]
 pub fn hsslxcoky(&self) -> &'static hssl_hssl_ch::HssLxCoKyT {
-    unsafe {   hssl_hssl_ch::HssLxCoKyT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   hssl_hssl_ch::HssLxCoKyT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
     }
 
@@ -1742,7 +1742,7 @@ impl _ClusterDim {
     
 #[inline(always)]
 pub fn cr(&self) -> &'static clusterdim::CrT {
-    unsafe {   clusterdim::CrT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   clusterdim::CrT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
     }
 

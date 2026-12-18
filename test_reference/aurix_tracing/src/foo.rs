@@ -29,7 +29,7 @@ impl super::Foo {
 #[doc = "FOO Input Register"]
 #[inline(always)]
 pub fn r#in(&self) -> &'static self::InT {
-    unsafe {   self::InT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   self::InT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
 
 }

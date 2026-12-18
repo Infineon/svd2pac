@@ -6,6 +6,10 @@
 
 - Peripherals are now represented like clusters: the peripheral type (e.g. `Timer`) is a zero-sized type that implements `AsPtr`, and peripheral instances (e.g. `TIMER`, `UART[1]`) are `&'static Timer` references. Instances can be converted to/from raw pointers with `as_ptr()`/`Timer::from_ptr(ptr)`. Aurix CSFR peripherals are unchanged.
 
+### Fixed
+
+- Generated register and cluster accessors now use `wrapping_add` instead of `add` for MMIO address arithmetic. `add` requires the pointer to be within an allocation, which is not the case for MMIO addresses (undefined behavior, and rejected by const evaluation, e.g. `const C: Cluster1 = TIMER.cluster1();`).
+
 ### Breaking
 
 - Peripheral instances are now `&'static` references to zero-sized peripheral types: `PartialEq`/`Eq` comparison between peripherals is no longer available, and peripheral struct literals (and `_new` in workspace mode) no longer exist.

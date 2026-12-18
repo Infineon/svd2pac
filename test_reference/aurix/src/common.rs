@@ -870,7 +870,7 @@ impl<T: Sized, const DIM: usize, const DIM_INCREMENT: usize> ClusterRegisterArra
     /// `index` must be less than `DIM`.
     #[inline(always)]
     pub const unsafe fn get_unchecked(&self, index: usize) -> &T {
-        &*(self.as_ptr().add(index * DIM_INCREMENT) as *const _) 
+        &*(self.as_ptr().wrapping_add(index * DIM_INCREMENT) as *const _) 
     }
 
     #[inline(always)]

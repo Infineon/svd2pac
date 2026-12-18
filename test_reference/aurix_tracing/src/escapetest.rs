@@ -29,7 +29,7 @@ impl super::EscapeTest {
 #[doc = "\\[\\]\\\"😀\"\\n\\a\\r\'𒀀𒀽"]
 #[inline(always)]
 pub fn register(&self) -> &'static self::RegisterT {
-    unsafe {   self::RegisterT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   self::RegisterT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
 
 }

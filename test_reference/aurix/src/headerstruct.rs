@@ -28,7 +28,7 @@ impl super::HeaderStruct {
 #[doc = "Cluster that defines the base type"]
 #[inline(always)]
 pub const fn i2c2(&self) -> crate::headerstruct::I2C2{
-    unsafe {   crate::headerstruct::_I2C2::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   crate::headerstruct::_I2C2::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
 
 }
@@ -67,12 +67,12 @@ impl _I2C2 {
     
 #[inline(always)]
 pub fn reg1(&self) -> &'static i2c2::Reg1T {
-    unsafe {   i2c2::Reg1T::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   i2c2::Reg1T::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
     
 #[inline(always)]
 pub fn reg2(&self) -> &'static i2c2::Reg2T {
-    unsafe {   i2c2::Reg2T::from_ptr(self._svd2pac_as_ptr().add(4usize)) }
+    unsafe {   i2c2::Reg2T::from_ptr(self._svd2pac_as_ptr().wrapping_add(4usize)) }
 }
     }
 

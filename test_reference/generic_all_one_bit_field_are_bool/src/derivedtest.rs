@@ -29,17 +29,19 @@ impl super::DerivedTest {
     #[doc = "BaseRegister"]
     #[inline(always)]
     pub fn baseregister(&self) -> &'static self::BaseRegisterT {
-        unsafe { self::BaseRegisterT::from_ptr(self._svd2pac_as_ptr().add(4096usize)) }
+        unsafe { self::BaseRegisterT::from_ptr(self._svd2pac_as_ptr().wrapping_add(4096usize)) }
     }
 
     #[inline(always)]
     pub fn derivedregister(&self) -> &'static self::DerivedRegisterT {
-        unsafe { self::DerivedRegisterT::from_ptr(self._svd2pac_as_ptr().add(4098usize)) }
+        unsafe { self::DerivedRegisterT::from_ptr(self._svd2pac_as_ptr().wrapping_add(4098usize)) }
     }
 
     #[inline(always)]
     pub fn derivedfromfaraway(&self) -> &'static self::DerivedFromFarAwayT {
-        unsafe { self::DerivedFromFarAwayT::from_ptr(self._svd2pac_as_ptr().add(4100usize)) }
+        unsafe {
+            self::DerivedFromFarAwayT::from_ptr(self._svd2pac_as_ptr().wrapping_add(4100usize))
+        }
     }
 
     #[doc = "Cluster that defines the base type"]
@@ -47,7 +49,7 @@ impl super::DerivedTest {
     pub const fn basecluster(&self) -> crate::derivedtest::BaseClusterType {
         unsafe {
             crate::derivedtest::_BaseClusterType::_svd2pac_from_ptr(
-                self._svd2pac_as_ptr().add(0usize),
+                self._svd2pac_as_ptr().wrapping_add(0usize),
             )
         }
     }
@@ -59,7 +61,9 @@ impl super::DerivedTest {
     ) -> &'static crate::common::ClusterRegisterArray<crate::derivedtest::_BaseClusterType, 4, 0x8>
     {
         unsafe {
-            crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x8usize))
+            crate::common::ClusterRegisterArray::from_ptr(
+                self._svd2pac_as_ptr().wrapping_add(0x8usize),
+            )
         }
     }
 
@@ -67,7 +71,7 @@ impl super::DerivedTest {
     pub const fn derivedderivedcluster(&self) -> crate::derivedtest::BaseClusterType {
         unsafe {
             crate::derivedtest::_BaseClusterType::_svd2pac_from_ptr(
-                self._svd2pac_as_ptr().add(256usize),
+                self._svd2pac_as_ptr().wrapping_add(256usize),
             )
         }
     }
@@ -76,7 +80,7 @@ impl super::DerivedTest {
     pub const fn derivedfromfarawaycluster(&self) -> crate::timer::cluster1::Cluster1 {
         unsafe {
             crate::timer::cluster1::_Cluster1::_svd2pac_from_ptr(
-                self._svd2pac_as_ptr().add(512usize),
+                self._svd2pac_as_ptr().wrapping_add(512usize),
             )
         }
     }
@@ -235,12 +239,12 @@ impl _BaseClusterType {
 
     #[inline(always)]
     pub fn reg1(&self) -> &'static baseclustertype::Reg1T {
-        unsafe { baseclustertype::Reg1T::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+        unsafe { baseclustertype::Reg1T::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
     }
 
     #[inline(always)]
     pub fn reg2(&self) -> &'static baseclustertype::Reg2T {
-        unsafe { baseclustertype::Reg2T::from_ptr(self._svd2pac_as_ptr().add(4usize)) }
+        unsafe { baseclustertype::Reg2T::from_ptr(self._svd2pac_as_ptr().wrapping_add(4usize)) }
     }
 }
 

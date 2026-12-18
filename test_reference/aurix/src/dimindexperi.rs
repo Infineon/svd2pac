@@ -28,19 +28,19 @@ impl super::DimIndexPeri {
 #[doc = "Array cluster index"]
 #[inline(always)]
 pub fn clust(&self) -> &'static crate::common::ClusterRegisterArray<crate::dimindexperi::_Clust, 3, 0x30> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 #[inline(always)]
 pub fn clu3st(&self) -> crate::dimindexperi::Clust {
-    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 #[inline(always)]
 pub fn clu4st(&self) -> crate::dimindexperi::Clust {
-    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0x30usize)) }
+    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(0x30usize)) }
 }
 #[inline(always)]
 pub fn clu5st(&self) -> crate::dimindexperi::Clust {
-    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(0x60usize)) }
+    unsafe {   crate::dimindexperi::_Clust::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(0x60usize)) }
 }
 
 }
@@ -79,53 +79,53 @@ impl _Clust {
     
 #[inline(always)]
 pub const fn areg(&self) -> &'static crate::common::ClusterRegisterArray<clust::ARegT, 3, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 #[inline(always)]
 pub fn aregd(&self) -> &'static clust::ARegT {
-    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 #[inline(always)]
 pub fn aregf(&self) -> &'static clust::ARegT {
-    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().add(0x4usize)) }
+    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x4usize)) }
 }
 #[inline(always)]
 pub fn aregg(&self) -> &'static clust::ARegT {
-    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().add(0x8usize)) }
+    unsafe { clust::ARegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x8usize)) }
 }
     
 #[inline(always)]
 pub const fn breg(&self) -> &'static crate::common::ClusterRegisterArray<clust::BRegT, 3, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0xcusize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0xcusize)) }
 }
 #[inline(always)]
 pub fn breg2(&self) -> &'static clust::BRegT {
-    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().add(0xcusize)) }
+    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0xcusize)) }
 }
 #[inline(always)]
 pub fn breg3(&self) -> &'static clust::BRegT {
-    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().add(0x10usize)) }
+    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x10usize)) }
 }
 #[inline(always)]
 pub fn breg4(&self) -> &'static clust::BRegT {
-    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().add(0x14usize)) }
+    unsafe { clust::BRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x14usize)) }
 }
     
 #[inline(always)]
 pub const fn creg(&self) -> &'static crate::common::ClusterRegisterArray<clust::CRegT, 3, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x18usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x18usize)) }
 }
 #[inline(always)]
 pub fn cregc(&self) -> &'static clust::CRegT {
-    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().add(0x18usize)) }
+    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x18usize)) }
 }
 #[inline(always)]
 pub fn cregd(&self) -> &'static clust::CRegT {
-    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().add(0x1cusize)) }
+    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x1cusize)) }
 }
 #[inline(always)]
 pub fn crege(&self) -> &'static clust::CRegT {
-    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().add(0x20usize)) }
+    unsafe { clust::CRegT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x20usize)) }
 }
     }
 

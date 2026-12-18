@@ -29,55 +29,55 @@ impl super::Uart {
 #[doc = "read-write reg"]
 #[inline(always)]
 pub const fn reg1_(&self) -> &'static crate::common::ClusterRegisterArray<self::Reg1T, 2, 0x4> {
-    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().add(0x0usize)) }
+    unsafe { crate::common::ClusterRegisterArray::from_ptr(self._svd2pac_as_ptr().wrapping_add(0x0usize)) }
 }
 
 
 #[doc = "Register with bitfields without enumeration"]
 #[inline(always)]
 pub fn regbitfieldraw(&self) -> &'static self::RegBitfieldRawT {
-    unsafe {   self::RegBitfieldRawT::from_ptr(self._svd2pac_as_ptr().add(256usize)) }
+    unsafe {   self::RegBitfieldRawT::from_ptr(self._svd2pac_as_ptr().wrapping_add(256usize)) }
 }
 
 
 #[doc = "read write reg enum"]
 #[inline(always)]
 pub fn reg16bitenum(&self) -> &'static self::Reg16BitEnumT {
-    unsafe {   self::Reg16BitEnumT::from_ptr(self._svd2pac_as_ptr().add(260usize)) }
+    unsafe {   self::Reg16BitEnumT::from_ptr(self._svd2pac_as_ptr().wrapping_add(260usize)) }
 }
 
 
 #[doc = "Read write whithout enum"]
 #[inline(always)]
 pub fn reg8bitraw(&self) -> &'static self::Reg8BitRawT {
-    unsafe {   self::Reg8BitRawT::from_ptr(self._svd2pac_as_ptr().add(262usize)) }
+    unsafe {   self::Reg8BitRawT::from_ptr(self._svd2pac_as_ptr().wrapping_add(262usize)) }
 }
 
 
 #[doc = "Read write without enum"]
 #[inline(always)]
 pub fn reg16bitraw(&self) -> &'static self::Reg16BitRawT {
-    unsafe {   self::Reg16BitRawT::from_ptr(self._svd2pac_as_ptr().add(264usize)) }
+    unsafe {   self::Reg16BitRawT::from_ptr(self._svd2pac_as_ptr().wrapping_add(264usize)) }
 }
 
 
 #[doc = "Read write without enum"]
 #[inline(always)]
 pub fn reg32bitraw(&self) -> &'static self::Reg32BitRawT {
-    unsafe {   self::Reg32BitRawT::from_ptr(self._svd2pac_as_ptr().add(272usize)) }
+    unsafe {   self::Reg32BitRawT::from_ptr(self._svd2pac_as_ptr().wrapping_add(272usize)) }
 }
 
 
 #[doc = "Enumvalues with different usage value"]
 #[inline(always)]
 pub fn regenumvalue(&self) -> &'static self::RegEnumValueT {
-    unsafe {   self::RegEnumValueT::from_ptr(self._svd2pac_as_ptr().add(512usize)) }
+    unsafe {   self::RegEnumValueT::from_ptr(self._svd2pac_as_ptr().wrapping_add(512usize)) }
 }
 
 #[doc = "Cluster to test when peripheral has same name as register"]
 #[inline(always)]
 pub const fn uart(&self) -> crate::uart::Uart{
-    unsafe {   crate::uart::_Uart::_svd2pac_from_ptr(self._svd2pac_as_ptr().add(4096usize)) }
+    unsafe {   crate::uart::_Uart::_svd2pac_from_ptr(self._svd2pac_as_ptr().wrapping_add(4096usize)) }
 }
 
 }
@@ -973,7 +973,7 @@ impl _Uart {
     
 #[inline(always)]
 pub fn uart(&self) -> &'static uart::UartT {
-    unsafe {   uart::UartT::from_ptr(self._svd2pac_as_ptr().add(0usize)) }
+    unsafe {   uart::UartT::from_ptr(self._svd2pac_as_ptr().wrapping_add(0usize)) }
 }
     }
 
